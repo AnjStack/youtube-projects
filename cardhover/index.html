@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern CSS Carousel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Body & Background */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffe3ec, #d0f0fd);
+    }
+
+    /* Carousel Container */
+    .carousel {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 20px;
+      scroll-behavior: smooth;
+    }
+
+    /* Hide scrollbar */
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Card Styling */
+    .card {
+      flex: 0 0 250px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      cursor: pointer;
+    }
+
+    /* Hover Effect */
+    .card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Icon Styling */
+    .card i {
+      font-size: 60px;
+      color: #6c63ff;
+      margin-bottom: 20px;
+    }
+
+    /* Card Title */
+    .card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: #333;
+      text-align: center;
+    }
+
+    /* Card Description */
+    .card p {
+      font-size: 0.9rem;
+      color: #666;
+      text-align: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="carousel">
+    <div class="card">
+      <i class="fas fa-laptop-code"></i>
+      <h3>Web Development</h3>
+      <p>Build modern and responsive websites.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-mobile-alt"></i>
+      <h3>Mobile Apps</h3>
+      <p>Create sleek iOS and Android applications.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-cloud"></i>
+      <h3>Cloud Services</h3>
+      <p>Reliable cloud hosting & storage solutions.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-robot"></i>
+      <h3>AI & Robotics</h3>
+      <p>Integrate intelligent systems for automation.</p>
+    </div>
+    <div class="card">
+      <i class="fas fa-database"></i>
+      <h3>Databases</h3>
+      <p>Secure and efficient data management.</p>
+    </div>
+  </div>
+
+</body>
+</html>

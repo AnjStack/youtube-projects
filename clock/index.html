@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Digital Clock</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Courier New', monospace;
+    color: #00f0ff;
+  }
+
+  .clock-container {
+    text-align: center;
+    color: #00f0ff;
+    text-shadow:
+      0 0 5px #00f0ff,
+      0 0 10px #00f0ff,
+      0 0 20px #00f0ff,
+      0 0 40px #00f0ff;
+  }
+
+  .date {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+
+  .time {
+    font-size: 4rem;
+    font-weight: bold;
+    letter-spacing: 4px;
+  }
+
+  .time span {
+    display: inline-block;
+    animation: flicker 1.5s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+</style>
+</head>
+<body>
+
+<div class="clock-container">
+  <div class="date" id="date">2023-09-08 FRI</div>
+  <div class="time" id="time">13:45:03</div>
+</div>
+
+<script>
+  function updateClock() {
+    const dateEl = document.getElementById('date');
+    const timeEl = document.getElementById('time');
+    const now = new Date();
+
+    // Format date
+    const options = { weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit' };
+    const dateStr = now.toLocaleDateString('en-GB', options).replace(/\//g, '-');
+    const dayStr = now.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+    dateEl.textContent = `${dateStr} ${dayStr}`;
+
+    // Format time
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+    timeEl.textContent = `${hours}:${minutes}:${seconds}`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock(); // initial call
+</script>
+
+</body>
+</html>

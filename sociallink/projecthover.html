@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hover Gradient + Image Transition</title>
+<style>
+  :root{
+    --bg-dot: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.04), transparent 10%),
+              radial-gradient(circle at 90% 80%, rgba(255,255,255,0.03), transparent 12%);
+    --card-radius: 20px;
+    --glass: rgba(255,255,255,0.04);
+    --accent: 1;
+    --duration: 700ms;
+  }
+
+  /* Page baseline */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+    display:grid;
+    place-items:center;
+    padding:40px;
+    background:#081018;
+    color:#e6f7ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Scene container that holds two gradients and crossfades them */
+  .scene{
+    width:min(980px, 94vw);
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:28px;
+    align-items:center;
+  }
+
+  @media (max-width:880px){
+    .scene{grid-template-columns:1fr; gap:18px}
+  }
+
+  /* Background layers (animated by opacity) */
+  .background {
+    position:relative;
+    border-radius:var(--card-radius);
+    overflow:hidden;
+    min-height:420px;
+    box-shadow: 0 10px 30px rgba(2,8,18,0.6),
+     inset 0 1px 0 rgba(255,255,255,0.02);
+  }
+
+  .bg-layer{
+    position:absolute;
+    inset:0;
+    transition:opacity var(--duration) cubic-bezier(.2,.9,.25,1);
+    will-change:opacity, transform;
+    background-repeat:no-repeat;
+    background-size:cover;
+    background-position:center;
+    z-index:0;
+    opacity:0;
+    transform:scale(1.03);
+    filter:contrast(1.02) saturate(1.05);
+  }
+
+  /* default (resting) gradient */
+  .bg-layer.default{
+    opacity:1;
+    background-image:
+       linear-gradient(140deg, #071727 0%, #0e2a35 45%, #07212b 100%),
+       var(--bg-dot);
+    mix-blend-mode:normal;
+  }
+
+  /* hover gradient (will fade in) */
+  .bg-layer.hover{
+    background-image:
+      linear-gradient(120deg, rgba(41, 196, 255, 0.18) 0%, rgba(95, 80, 255, 0.16) 38%, rgba(255, 78, 121, 0.18) 100%),
+      radial-gradient(circle at 10% 10%, rgba(255,255,255,0.03), transparent 12%),
+      linear-gradient(70deg, rgba(0,0,0,0.06), transparent 50%);
+    opacity:0;
+  }
+
+  /* Content area inside background */
+  .content{
+    position:relative;
+    z-index:3;
+    padding:36px;
+    display:flex;
+    gap:24px;
+    align-items:center;
+    min-height:420px;
+  }
+
+  /* Image card (left) */
+  .image-card{
+    width:48%;
+    min-width:220px;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 8px 22px rgba(2,8,18,0.5);
+    transition: transform var(--duration) cubic-bezier(.2,.9,.25,1);
+    cursor:pointer;
+  }
+
+  .image-card .img-wrap{
+    position:relative;
+    overflow:hidden;
+    height:320px;
+  }
+
+  .image-card img{
+    display:block;
+    width:120%;
+    height:100%;
+    object-fit:cover;
+    transform:translateX(-10%) scale(1);
+    transition: transform var(--duration) cubic-bezier(.2,.9,.25,1), filter var(--duration);
+    will-change:transform, filter;
+  }
+
+  /* image overlay gradient and pattern */
+  .image-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.06) 40%, rgba(0,0,0,0.14) 100%),
+      linear-gradient(90deg, rgba(255,255,255,0.02), transparent);
+    mix-blend-mode:overlay;
+  }
+
+  /* info box (right) */
+  .info{
+    width:52%;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .title{
+    font-size:clamp(20px, 2.6vw, 28px);
+    font-weight:700;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .desc{
+    margin:0;
+    opacity:0.85;
+    line-height:1.45;
+    font-size:15px;
+  }
+
+  .tags{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .tag{
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+    font-size:13px;
+  }
+
+  /* Hover state - using :hover on container for desktops */
+  .background:hover .bg-layer.hover{
+    opacity:1;
+    transform:scale(1);
+  }
+  .background:hover .bg-layer.default{
+    opacity:0;
+    transform:scale(0.99);
+  }
+  .background:hover .image-card{
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+  .background:hover img{
+    transform:translateX(0) scale(1.06);
+    filter:brightness(1.02) contrast(1.03);
+  }
+
+  /* small floating accent card on the right (secondary) */
+  .mini{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-top:auto;
+  }
+  .mini .small-thumb{
+    width:72px;
+    height:72px;
+    border-radius:12px;
+    overflow:hidden;
+    flex-shrink:0;
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .btn{
+    margin-left:auto;
+    background:linear-gradient(90deg,#36d1dc,#5b86e5);
+    color:#04121a;
+    padding:10px 14px;
+    border-radius:12px;
+    font-weight:700;
+    letter-spacing:0.02em;
+    border:none;
+    cursor:pointer;
+    transform:translateY(0);
+    transition:transform 220ms ease;
+  }
+  .btn:active{transform:translateY(2px)}
+
+  /* mobile: allow click to toggle (we add .active via JS) */
+  .background.active .bg-layer.hover{opacity:1}
+  .background.active .bg-layer.default{opacity:0}
+  .background.active .image-card{transform: translateY(-6px) rotate(-0.6deg)}
+  .background.active img{transform:translateX(0) scale(1.06)}
+
+  /* small ornament */
+  .corner-badge{
+    position:absolute;
+    z-index:4;
+    right:18px;
+    top:18px;
+    font-size:13px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    padding:8px 10px;
+    border-radius:10px;
+    backdrop-filter: blur(6px);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+
+  /* subtle entrance */
+  .background{transform:translateY(8px); opacity:0; animation:pop .6s ease forwards .08s}
+  @keyframes pop{to{transform:none; opacity:1}}
+
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <!-- Left: big animated "poster" / background area -->
+  <div class="background" id="bgRoot" aria-hidden="false">
+    <div class="bg-layer default" aria-hidden="true"></div>
+    <div class="bg-layer hover" aria-hidden="true"></div>
+
+    <div class="content" role="region" aria-label="Hover demo content">
+      <div class="image-card" id="imageCard" tabindex="0" role="button" aria-pressed="false">
+        <div class="img-wrap">
+          <!-- Replace the src with any image you like -->
+          <img src="https://cdn.pixabay.com/photo/2020/05/14/15/58/mourning-dove-5170255_1280.jpg" alt="Abstract colorful waves">
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="corner-badge">Interactive hover</div>
+        <h1 class="title">Gradient Shift + Image Parallax</h1>
+        <p class="desc">Move your cursor over the card (or tap on mobile) to switch the background gradient, scale the image slightly, and reveal a colorful overlay using smooth, performant transitions.</p>
+
+        <div class="tags" aria-hidden="true">
+          <span class="tag">CSS animations</span>
+          <span class="tag">Parallax</span>
+          <span class="tag">Gradient</span>
+          <span class="tag">Accessible</span>
+        </div>
+
+        <div class="mini">
+          <div class="small-thumb"><img src="https://cdn.pixabay.com/photo/2024/04/28/07/00/bird-8724916_1280.jpg" style="width:100%;height:100%;object-fit:cover" alt=""></div>
+          <div style="opacity:.88">
+            <div style="font-weight:700">Smooth & modern</div>
+            <div style="font-size:13px;opacity:.8">Hardware accelerated transforms</div>
+          </div>
+          <button class="btn" id="toggleBtn">Try tap</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Right: a smaller card that demonstrates a different layout (optional) -->
+  <div style="display:flex;flex-direction:column;gap:18px;">
+    <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:14px; min-height:220px; box-shadow: 0 8px 20px rgba(2,8,18,0.5);">
+      <h3 style="margin:0 0 8px 0">Variants</h3>
+      <p style="margin:0; font-size:14px; opacity:.9; line-height:1.45">
+        This shows how the same interaction can be used for hero sections, cards, galleries and product showcases.
+      </p>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <div style="flex:1; height:82px; border-radius:10px; overflow:hidden;">
+          <img src="https://cdn.pixabay.com/photo/2025/10/01/01/13/dove-9865310_1280.png" alt="" style="width:100%;height:100%;object-fit:cover">
+        </div>
+        <div style="flex:1; height:82px; border-radius:10px; overflow:hidden;">
+          <img src="https://cdn.pixabay.com/photo/2025/09/09/18/25/pumpkins-9824905_1280.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+        </div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px; border-radius:12px; box-shadow: 0 6px 18px rgba(2,8,18,0.45);">
+      <h4 style="margin:0 0 6px 0">How it works</h4>
+      <ol style="margin:0; padding-left:18px; opacity:.9; font-size:14px; line-height:1.5">
+        <li>Hover/tap the left image card</li>
+        <li>Background gradient crossfades (CSS opacity transition)</li>
+        <li>Image scales & slides (GPU-accelerated transform)</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Enhance touch interaction: toggle on tap/click for mobile
+  (function(){
+    const bg = document.getElementById('bgRoot');
+    const card = document.getElementById('imageCard');
+    const btn = document.getElementById('toggleBtn');
+
+    // On small screens, allow tap to toggle active state
+    function isTouch() {
+      return (('ontouchstart' in window) || navigator.maxTouchPoints > 0);
+    }
+
+    if(isTouch()){
+      card.addEventListener('click', () => {
+        bg.classList.toggle('active');
+        const pressed = bg.classList.contains('active');
+        card.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        bg.classList.toggle('active');
+        const pressed = bg.classList.contains('active');
+        card.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      });
+    }
+
+    // Optional: keyboard accessibility (Enter or Space on focused card)
+    card.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        bg.classList.toggle('active');
+        const pressed = bg.classList.contains('active');
+        card.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      }
+    });
+
+    // Small parallax effect following the pointer (desktop only)
+    let img = card.querySelector('img');
+    let rect;
+    card.addEventListener('mousemove', (e) => {
+      if(window.innerWidth < 880) return;
+      rect = card.getBoundingClientRect();
+      const rx = (e.clientX - rect.left) / rect.width; // 0..1
+      const ry = (e.clientY - rect.top) / rect.height;
+      // move image a little for parallax
+      const tx = (rx - 0.5) * 10; // -5 .. 5
+      const ty = (ry - 0.5) * 6;
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(1.04)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      if(window.innerWidth < 880) return;
+      img.style.transform = '';
+    });
+
+    // Preload images (improves perceived performance)
+    const pre = [];
+    document.querySelectorAll('img').forEach(i=>{
+      const img2 = new Image();
+      img2.src = i.src;
+      pre.push(img2);
+    });
+
+  })();
+</script>
+
+</body>
+</html>

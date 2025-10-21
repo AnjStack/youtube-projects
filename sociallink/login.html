@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realistic Neon Login</title>
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      overflow: hidden;
+      animation: bgMove 10s ease infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% {
+        background-position: 0% 50%;
+      }
+      100% {
+        background-position: 100% 50%;
+      }
+    }
+
+    .login-box {
+      position: relative;
+      width: 380px;
+      height: 480px;
+      padding: 40px;
+      border-radius: 20px;
+      background: rgba(10, 15, 26, 0.7);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      z-index: 1;
+      box-shadow:
+        0 0 30px rgba(0, 255, 255, 0.3),
+        0 0 60px rgba(0, 255, 255, 0.15),
+        inset 0 0 20px rgba(0, 255, 255, 0.2);
+    }
+
+    /* Moving border effect */
+    .login-box::before {
+      content: "";
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: calc(100% + 6px);
+      height: calc(100% + 6px);
+      background: linear-gradient(
+        120deg,
+        #00fff0,
+        #0077ff,
+        #b300ff,
+        #ff00c8,
+        #00fff0
+      );
+      background-size: 400% 400%;
+      z-index: -2;
+      border-radius: 20px;
+      animation: borderGlow 6s linear infinite;
+      filter: blur(2px);
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* inner dark layer */
+    .login-box::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      background: rgba(5, 10, 20, 0.9);
+      border-radius: 17px;
+      z-index: -1;
+      box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #00fff0;
+      margin-bottom: 30px;
+      text-shadow: 0 0 20px #00fff0, 0 0 40px #00b7ff;
+      letter-spacing: 1px;
+    }
+
+    .input-box {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 12px 40px 12px 40px;
+      border: none;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.5);
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .input-box input:focus {
+      border-bottom: 1px solid #00fff0;
+      box-shadow: 0 0 10px #00fff0;
+    }
+
+    .input-box label {
+      position: absolute;
+      top: 12px;
+      left: 40px;
+      color: #aaa;
+      pointer-events: none;
+      transition: 0.3s;
+    }
+
+    .input-box input:focus ~ label,
+    .input-box input:valid ~ label {
+      top: -10px;
+      font-size: 12px;
+      color: #00fff0;
+      text-shadow: 0 0 10px #00fff0;
+    }
+
+    .input-box i {
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      color: #00fff0;
+      font-size: 20px;
+      text-shadow: 0 0 10px #00fff0;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: 1px solid #00fff0;
+      background: transparent;
+      color: #00fff0;
+      font-size: 16px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.4s;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+
+    button:hover {
+      background: #00fff0;
+      color: #0a0f1a;
+      box-shadow: 0 0 30px #00fff0, 0 0 60px #00b7ff;
+    }
+
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 25px;
+      font-size: 13px;
+    }
+
+    .links a {
+      color: #00fff0;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .links a:hover {
+      text-shadow: 0 0 10px #00fff0, 0 0 20px #00b7ff;
+    }
+
+    /* Floating glow animation behind the box */
+    .neon-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(0,255,255,0.25), transparent 70%);
+      animation: floatGlow 6s ease-in-out infinite alternate;
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(-100px, -80px); }
+      100% { transform: translate(100px, 80px); }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="neon-glow"></div>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form>
+      <div class="input-box">
+        <i class='bx bxs-user'></i>
+        <input type="text" required>
+        <label>Username</label>
+      </div>
+      <div class="input-box">
+        <i class='bx bxs-lock-alt'></i>
+        <input type="password" required>
+        <label>Password</label>
+      </div>
+      <button type="submit">Login</button>
+      <div class="links">
+        <a href="#">Forgot Password?</a>
+        <a href="#">Sign Up</a>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neon Login UI</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* Reset */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Page background */
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b1226;  /* dark navy blue */
+}
+
+/* Outer wrapper with animated gradient border */
+.login-wrapper{
+  position:relative;
+  width:320px;
+  padding:3px;                /* thickness of the gradient border */
+  border-radius:14px;
+
+  background:linear-gradient(135deg, magenta, cyan, magenta, cyan);
+  background-size:300% 300%;
+  animation:borderMove 6s linear infinite;
+
+  box-shadow:0 0 25px rgba(0,255,255,0.2),
+             0 0 25px rgba(255,0,255,0.2);
+
+  transition:box-shadow .4s ease, transform .4s ease;
+}
+
+/* On hover – make box glow more and lift */
+.login-wrapper:hover{
+  box-shadow:0 0 35px rgba(0,255,255,0.6),
+             0 0 45px rgba(255,0,255,0.4);
+  transform:scale(1.02);
+}
+
+/* Gradient animation */
+@keyframes borderMove {
+  0%   { background-position:0% 50%; }
+  50%  { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+/* Inner black login box */
+.login-box{
+  background:#000;                 /* black inner area */
+  padding:40px 30px;
+  border-radius:12px;
+  text-align:center;
+}
+
+/* Title */
+.login-box h2{
+  color:#00f0ff;                    /* neon blue text */
+  font-size:28px;
+  font-weight:bold;
+  margin-bottom:30px;
+}
+
+/* Input fields */
+.input-group{
+  position:relative;
+  margin-bottom:25px;
+}
+
+.input-group i{
+  position:absolute;
+  top:50%;
+  left:12px;
+  transform:translateY(-50%);
+  color:#00f0ff;
+  font-size:14px;
+}
+
+.input-group input{
+  width:100%;
+  padding:12px 12px 12px 38px;
+  background:transparent;
+  border:none;
+  border-bottom:1px solid #00f0ff55;
+  color:#00f0ff;
+  font-size:14px;
+  outline:none;
+  transition:border-color .3s ease, box-shadow .3s ease;
+}
+
+.input-group input::placeholder{
+  color:#00f0ff88;
+}
+
+/* Glow on focus */
+.input-group input:focus{
+  border-bottom:1px solid #00f0ff;
+  box-shadow:0 2px 12px rgba(0,240,255,0.6);
+}
+
+/* Submit button */
+.submit-btn{
+  width:100%;
+  padding:12px 0;
+  margin-top:5px;
+  border:1px solid #00f0ff;
+  background:transparent;
+  color:#00f0ff;
+  font-size:16px;
+  border-radius:25px;
+  cursor:pointer;
+  transition:all .4s ease, box-shadow .4s ease;
+}
+
+/* Submit button hover effect – pulse + glow */
+.submit-btn:hover{
+  background:#00f0ff;
+  color:#000;
+  box-shadow:0 0 20px #00f0ff,
+             0 0 30px #00f0ff;
+  transform:scale(1.03);
+}
+
+/* Links at bottom */
+.links{
+  display:flex;
+  justify-content:space-between;
+  margin-top:20px;
+  font-size:0.9rem;
+}
+
+.links a{
+  color:#00f0ffcc;
+  text-decoration:none;
+  transition:color .3s ease, text-shadow .3s ease;
+}
+
+/* Links hover – brighter neon glow */
+.links a:hover{
+  color:#00f0ff;
+  text-shadow:0 0 6px #00f0ff;
+}
+</style>
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-box">
+    <h2>Login</h2>
+    <form>
+      <div class="input-group">
+        <i class="fa fa-user"></i>
+        <input type="text" placeholder="Username" required>
+      </div>
+      <div class="input-group">
+        <i class="fa fa-lock"></i>
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="submit-btn">Submit</button>
+      <div class="links">
+        <a href="#">Forgot Password?</a>
+        <a href="#">SignUp</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

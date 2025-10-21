@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #050505;  /* dark background like screenshot */
+}
+
+/* Container with moving gradient border */
+.login-wrapper {
+  position: relative;
+  width: 320px;
+  padding: 3px;             /* thickness of border */
+  border-radius: 12px;
+  background: linear-gradient(45deg, #00f0ff, #ff00ff, #00f0ff);
+  background-size: 400% 400%;
+  animation: borderAnim 8s linear infinite;
+}
+
+@keyframes borderAnim {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Inner box */
+.login-box {
+  background: rgba(0, 0, 0, 0.7);      /* transparent glassy box */
+  padding: 40px 30px;
+  border-radius: 10px;
+  text-align: center;
+  color: #cfd8dc;
+}
+
+.login-box h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #00f0ff;
+}
+
+/* Inputs */
+.input-group {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.input-group i {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  color: #00f0ff;
+  transform: translateY(-50%);
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 10px 10px 35px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #555;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-group input:focus {
+  border-bottom: 1px solid #00f0ff;
+  box-shadow: 0 2px 8px rgba(0, 240, 255, 0.4);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 10px 0;
+  margin-top: 10px;
+  border: 1px solid #00f0ff;
+  background: transparent;
+  color: #00f0ff;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.4s ease;
+}
+
+.submit-btn:hover {
+  background: #00f0ff;
+  color: #000;
+  box-shadow: 0 0 15px #00f0ff;
+}
+
+/* Links */
+.links {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+.links a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.links a:hover {
+  color: #00f0ff;
+}
